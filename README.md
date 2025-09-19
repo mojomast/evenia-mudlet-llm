@@ -1,3 +1,20 @@
+
+=============================
+EVENIA-MUDLET-LLM FORK README
+=============================
+
+**This repository is a fork of Evennia with the following enhancements:**
+
+- Mudlet-compatible UI for improved client integration
+- Modular LUA scripting via Python-Lua bridge (Lupa)
+- LLM integration for advanced worldbuilding and NPC interactions
+- Additional dependencies and architecture changes (see `requirements-enhanced.txt`)
+- Maintains BSD license from Evennia
+
+For a detailed development plan, see [`plan.md`](./plan.md).
+For ongoing changes and devlog, see [`docs/`](./docs/) and commit history.
+
+---
 # Evennia MUD/MU\* Creation System ![][logo]
 [![unittestciimg]][unittestcilink] [![Coverage Status][coverimg]][coverlink] [![Pypi Version][pypibadge]][pypilink]
 

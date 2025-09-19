@@ -1,0 +1,754 @@
+/* Mudlet-Compatible Web Client Styles */
+
+/* ==========================================================================
+   CSS Custom Properties (Theme Variables)
+   ========================================================================== */
+
+/* Dark Theme (Default) */
+:root {
+  --mudlet-bg-primary: #1e1e1e;
+  --mudlet-bg-secondary: #2d2d2d;
+  --mudlet-bg-tertiary: #3a3a3a;
+  --mudlet-bg-accent: #4a4a4a;
+  --mudlet-text-primary: #ffffff;
+  --mudlet-text-secondary: #cccccc;
+  --mudlet-text-muted: #888888;
+  --mudlet-accent: #4a90e2;
+  --mudlet-accent-hover: #5ba3f5;
+  --mudlet-border: #444444;
+  --mudlet-border-light: #555555;
+  --mudlet-success: #44ff44;
+  --mudlet-warning: #ffaa44;
+  --mudlet-error: #ff4444;
+  --mudlet-health: #ff4444;
+  --mudlet-mana: #4444ff;
+  --mudlet-move: #44ff44;
+  --mudlet-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Light Theme */
+[data-theme="light"] {
+  --mudlet-bg-primary: #f8f9fa;
+  --mudlet-bg-secondary: #e9ecef;
+  --mudlet-bg-tertiary: #dee2e6;
+  --mudlet-bg-accent: #ced4da;
+  --mudlet-text-primary: #212529;
+  --mudlet-text-secondary: #495057;
+  --mudlet-text-muted: #6c757d;
+  --mudlet-accent: #007bff;
+  --mudlet-accent-hover: #0056b3;
+  --mudlet-border: #dee2e6;
+  --mudlet-border-light: #e9ecef;
+  --mudlet-success: #28a745;
+  --mudlet-warning: #ffc107;
+  --mudlet-error: #dc3545;
+  --mudlet-health: #dc3545;
+  --mudlet-mana: #007bff;
+  --mudlet-move: #28a745;
+  --mudlet-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* High Contrast Theme */
+[data-theme="high-contrast"] {
+  --mudlet-bg-primary: #000000;
+  --mudlet-bg-secondary: #1a1a1a;
+  --mudlet-bg-tertiary: #333333;
+  --mudlet-bg-accent: #4d4d4d;
+  --mudlet-text-primary: #ffffff;
+  --mudlet-text-secondary: #ffffff;
+  --mudlet-text-muted: #cccccc;
+  --mudlet-accent: #ffff00;
+  --mudlet-accent-hover: #ffff88;
+  --mudlet-border: #ffffff;
+  --mudlet-border-light: #cccccc;
+  --mudlet-success: #00ff00;
+  --mudlet-warning: #ffff00;
+  --mudlet-error: #ff0000;
+  --mudlet-health: #ff0000;
+  --mudlet-mana: #0000ff;
+  --mudlet-move: #00ff00;
+  --mudlet-shadow: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   Base Layout Styles
+   ========================================================================== */
+
+#mudlet-client {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--mudlet-bg-primary);
+  color: var(--mudlet-text-primary);
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mudlet-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Status Bar
+   ========================================================================== */
+
+.mudlet-status-bar {
+  height: 30px;
+  background-color: var(--mudlet-bg-secondary);
+  border-bottom: 1px solid var(--mudlet-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  font-size: 12px;
+}
+
+.mudlet-status-info {
+  display: flex;
+  gap: 20px;
+}
+
+.mudlet-status-indicators {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#mudlet-connection-status {
+  color: var(--mudlet-success);
+}
+
+/* ==========================================================================
+   Main Layout
+   ========================================================================== */
+
+.mudlet-main-layout {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.mudlet-sidebar {
+  background-color: var(--mudlet-bg-secondary);
+  border-right: 1px solid var(--mudlet-border);
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  min-width: 250px;
+  max-width: 400px;
+  width: 250px;
+  overflow-y: auto;
+}
+
+.mudlet-sidebar-right {
+  border-right: none;
+  border-left: 1px solid var(--mudlet-border);
+}
+
+.mudlet-center-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mudlet-bg-primary);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Gauges
+   ========================================================================== */
+
+.mudlet-gauge-container {
+  margin-bottom: 20px;
+}
+
+.mudlet-gauge-group {
+  margin-bottom: 10px;
+}
+
+.mudlet-gauge-group label {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  color: var(--mudlet-text-secondary);
+  font-weight: bold;
+}
+
+.mudlet-gauge {
+  width: 100%;
+  height: 20px;
+  background-color: var(--mudlet-bg-tertiary);
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mudlet-gauge-fill {
+  height: 100%;
+  transition: width 0.3s ease, background-color 0.3s ease;
+  border-radius: 2px;
+}
+
+.mudlet-gauge-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--mudlet-text-primary);
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.mudlet-button-container {
+  margin-top: 20px;
+}
+
+.mudlet-button-group {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.mudlet-btn-direction,
+.mudlet-btn-action {
+  width: 35px;
+  height: 35px;
+  background-color: var(--mudlet-bg-accent);
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  color: var(--mudlet-text-primary);
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.mudlet-btn-direction:hover,
+.mudlet-btn-action:hover {
+  background-color: var(--mudlet-accent);
+  color: white;
+}
+
+.mudlet-btn-direction:active,
+.mudlet-btn-action:active {
+  background-color: var(--mudlet-bg-tertiary);
+  border-color: var(--mudlet-accent);
+}
+
+/* ==========================================================================
+   Main Output
+   ========================================================================== */
+
+.mudlet-main-output {
+  flex: 1;
+  background-color: var(--mudlet-bg-primary);
+  border-bottom: 1px solid var(--mudlet-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mudlet-message-window {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* ==========================================================================
+   Command Input
+   ========================================================================== */
+
+.mudlet-command-input {
+  height: 50px;
+  background-color: var(--mudlet-bg-secondary);
+  border-top: 1px solid var(--mudlet-border);
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+}
+
+.mudlet-input-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mudlet-prompt {
+  min-width: 100px;
+  font-weight: bold;
+  color: var(--mudlet-accent);
+}
+
+.mudlet-input-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mudlet-input-field {
+  flex: 1;
+  height: 35px;
+  background-color: var(--mudlet-bg-primary);
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  color: var(--mudlet-text-primary);
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: inherit;
+  resize: none;
+  outline: none;
+}
+
+.mudlet-input-field:focus {
+  border-color: var(--mudlet-accent);
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+.mudlet-input-send {
+  width: 40px;
+  height: 35px;
+  background-color: var(--mudlet-accent);
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mudlet-input-send:hover {
+  background-color: var(--mudlet-accent-hover);
+}
+
+.mudlet-input-send:active {
+  background-color: var(--mudlet-bg-tertiary);
+}
+
+/* ==========================================================================
+   Mini Consoles
+   ========================================================================== */
+
+.mudlet-mini-console {
+  margin-bottom: 10px;
+  background-color: var(--mudlet-bg-tertiary);
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mudlet-mini-console-header {
+  background-color: var(--mudlet-bg-accent);
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.mudlet-mini-console-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--mudlet-text-primary);
+}
+
+.mudlet-mini-console-toggle {
+  background: none;
+  border: none;
+  color: var(--mudlet-text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mudlet-mini-console-content {
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 5px;
+  font-size: 12px;
+  line-height: 1.3;
+  background-color: var(--mudlet-bg-primary);
+}
+
+/* ==========================================================================
+   Toolbar
+   ========================================================================== */
+
+.mudlet-toolbar {
+  height: 35px;
+  background-color: var(--mudlet-bg-secondary);
+  border-top: 1px solid var(--mudlet-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+}
+
+.mudlet-toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mudlet-toolbar-btn {
+  background-color: var(--mudlet-bg-accent);
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  color: var(--mudlet-text-primary);
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mudlet-toolbar-btn:hover {
+  background-color: var(--mudlet-accent);
+  color: white;
+}
+
+.mudlet-connection-indicator {
+  color: var(--mudlet-success);
+  font-size: 16px;
+}
+
+.mudlet-ping-display {
+  font-size: 11px;
+  color: var(--mudlet-text-secondary);
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+
+.mudlet-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.mudlet-modal-content {
+  background-color: var(--mudlet-bg-secondary);
+  border: 1px solid var(--mudlet-border);
+  border-radius: 5px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 5px 15px var(--mudlet-shadow);
+}
+
+.mudlet-modal-header {
+  padding: 15px;
+  border-bottom: 1px solid var(--mudlet-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mudlet-modal-header h3 {
+  margin: 0;
+  color: var(--mudlet-text-primary);
+}
+
+.mudlet-modal-close {
+  background: none;
+  border: none;
+  color: var(--mudlet-text-primary);
+  font-size: 24px;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mudlet-modal-body {
+  padding: 15px;
+}
+
+/* ==========================================================================
+   Theme Selection
+   ========================================================================== */
+
+.mudlet-theme-options {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mudlet-theme-option {
+  padding: 10px 20px;
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  background-color: var(--mudlet-bg-tertiary);
+  color: var(--mudlet-text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mudlet-theme-option:hover {
+  background-color: var(--mudlet-accent);
+  color: white;
+}
+
+.mudlet-theme-option[data-theme="dark"] { background-color: #1e1e1e; color: white; }
+.mudlet-theme-option[data-theme="light"] { background-color: #f8f9fa; color: #212529; }
+.mudlet-theme-option[data-theme="high-contrast"] { background-color: #000000; color: yellow; }
+
+.mudlet-theme-custom {
+  border-top: 1px solid var(--mudlet-border);
+  padding-top: 15px;
+}
+
+.mudlet-theme-custom h4 {
+  margin: 0 0 10px 0;
+  color: var(--mudlet-text-primary);
+}
+
+.mudlet-theme-custom-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mudlet-theme-custom-controls label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--mudlet-text-secondary);
+}
+
+.mudlet-theme-custom-controls input[type="color"] {
+  width: 40px;
+  height: 30px;
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#mudlet-apply-custom-theme {
+  grid-column: span 2;
+  padding: 8px;
+  background-color: var(--mudlet-accent);
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#mudlet-apply-custom-theme:hover {
+  background-color: var(--mudlet-accent-hover);
+}
+
+/* ==========================================================================
+   Layout Customization
+   ========================================================================== */
+
+.mudlet-layout-options h4 {
+  margin: 15px 0 5px 0;
+  color: var(--mudlet-text-primary);
+}
+
+.mudlet-layout-options input[type="range"] {
+  width: 100%;
+  margin: 5px 0;
+}
+
+.mudlet-layout-options label {
+  display: block;
+  margin: 5px 0;
+  font-size: 12px;
+  color: var(--mudlet-text-secondary);
+}
+
+.mudlet-layout-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.mudlet-layout-actions button {
+  padding: 8px 12px;
+  background-color: var(--mudlet-bg-accent);
+  border: 1px solid var(--mudlet-border);
+  border-radius: 3px;
+  color: var(--mudlet-text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mudlet-layout-actions button:hover {
+  background-color: var(--mudlet-accent);
+  color: white;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .mudlet-sidebar {
+    width: 200px;
+    min-width: 200px;
+  }
+
+  .mudlet-status-bar {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .mudlet-status-info {
+    gap: 10px;
+  }
+
+  .mudlet-button-group {
+    gap: 3px;
+  }
+
+  .mudlet-btn-direction,
+  .mudlet-btn-action {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .mudlet-mini-console-content {
+    max-height: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mudlet-sidebar {
+    width: 180px;
+    min-width: 180px;
+  }
+
+  .mudlet-status-bar {
+    height: 25px;
+    font-size: 10px;
+  }
+
+  .mudlet-command-input {
+    height: 45px;
+  }
+
+  .mudlet-input-field {
+    height: 30px;
+  }
+
+  .mudlet-input-send {
+    width: 35px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .mudlet-toolbar {
+    height: 30px;
+    padding: 0 10px;
+  }
+
+  .mudlet-toolbar-btn {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   Touch-Friendly Enhancements
+   ========================================================================== */
+
+@media (pointer: coarse) {
+  .mudlet-btn-direction,
+  .mudlet-btn-action {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .mudlet-toolbar-btn {
+    min-height: 44px;
+    padding: 10px 15px;
+  }
+
+  .mudlet-input-field {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  .mudlet-gauge {
+    min-height: 30px;
+  }
+}
+
+/* ==========================================================================
+   Accessibility Enhancements
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --mudlet-border: #ffffff;
+    --mudlet-border-light: #cccccc;
+  }
+}
+
+/* Focus indicators for keyboard navigation */
+.mudlet-btn-direction:focus,
+.mudlet-btn-action:focus,
+.mudlet-toolbar-btn:focus,
+.mudlet-input-field:focus,
+.mudlet-theme-option:focus,
+.mudlet-layout-actions button:focus {
+  outline: 2px solid var(--mudlet-accent);
+  outline-offset: 2px;
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  .mudlet-gauge-text {
+    text-shadow: none;
+  }
+}

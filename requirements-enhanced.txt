@@ -18,6 +18,7 @@ tiktoken>=0.5.0             # Token counting for LLMs
 pydantic>=2.0.0             # Data validation for LLM configs
 aiohttp>=3.8.0              # Async HTTP for LLM APIs
 redis>=4.0.0                # Caching for LLM responses
+watchdog>=3.0.0             # File system monitoring for hot reloading
 
 # Development & Testing
 pytest>=7.0.0

@@ -1433,6 +1433,27 @@ def create_settings_file(init=True, secret_settings=False):
         f.write(settings_string)
 
 
+def create_lua_directories(gamedir_path):
+    """
+    Create standard LUA directory structure in new game.
+
+    Args:
+        gamedir_path (str): Path to the game directory.
+    """
+    directories = [
+        'lua/modules/ui',
+        'lua/modules/combat',
+        'lua/modules/utils',
+        'lua/shared',
+        'lua/user/triggers',
+        'lua/user/aliases',
+        'lua/user/timers',
+        'lua/mudlet'
+    ]
+    for dir_path in directories:
+        os.makedirs(os.path.join(gamedir_path, dir_path), exist_ok=True)
+
+
 def create_game_directory(dirname):
     """
     Initialize a new game directory named dirname
@@ -1452,6 +1473,9 @@ def create_game_directory(dirname):
     shutil.copytree(EVENNIA_TEMPLATE, GAMEDIR)
     # rename gitignore to .gitignore
     os.rename(os.path.join(GAMEDIR, "gitignore"), os.path.join(GAMEDIR, ".gitignore"))
+
+    # create LUA directory structure
+    create_lua_directories(GAMEDIR)
 
     # pre-build settings file in the new GAMEDIR
     create_settings_file()
