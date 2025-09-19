@@ -1,0 +1,27 @@
+# Core Evennia dependencies (from existing requirements.txt)
+django>=3.2,<4.0
+twisted>=22.4.0
+pytz
+
+# New LUA Integration
+lupa>=1.14.1                 # Python-Lua bridge
+
+# Enhanced WebSocket Support
+websockets>=10.4             # Enhanced websocket support
+
+# LLM Integration
+openai>=1.0.0               # OpenAI API integration
+anthropic>=0.8.0            # Claude API integration
+tiktoken>=0.5.0             # Token counting for LLMs
+
+# Additional Utilities
+pydantic>=2.0.0             # Data validation for LLM configs
+aiohttp>=3.8.0              # Async HTTP for LLM APIs
+redis>=4.0.0                # Caching for LLM responses
+
+# Development & Testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+pytest-django>=4.5.0
+black>=22.0.0               # Code formatting
+flake8>=5.0.0              # Linting
